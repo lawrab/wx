@@ -63,6 +63,13 @@ type WeatherResponse struct {
 	} `json:"daily"`
 }
 
+// WeatherData holds all weather information: current conditions plus forecasts.
+type WeatherData struct {
+	Current *domain.Weather
+	Hourly  []domain.HourlyForecast
+	Daily   []domain.DailyForecast
+}
+
 // OpenMeteoClient implements WeatherService using the Open-Meteo API.
 type OpenMeteoClient struct {
 	httpClient *http.Client
@@ -77,10 +84,14 @@ func NewOpenMeteoClient() *OpenMeteoClient {
 	}
 }
 
-// GetCurrent fetches current weather for the given coordinates from Open-Meteo forecast API.
-func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*domain.Weather, error) {
+// GetWeather fetches current weather plus hourly and daily forecasts for the given coordinates.
+func (c *OpenMeteoClient) GetWeather(ctx context.Context, lat, lon float64) (*WeatherData, error) {
 	url := fmt.Sprintf(
-		"%s/forecast?latitude=%.4f&longitude=%.4f&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto",
+		"%s/forecast?latitude=%.4f&longitude=%.4f"+
+			"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index"+
+			"&hourly=temperature_2m,weather_code,precipitation_probability,is_day"+
+			"&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max"+
+			"&timezone=auto&forecast_days=7",
 		c.baseURL, lat, lon,
 	)
 
@@ -104,7 +115,8 @@ func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*do
 		return nil, fmt.Errorf("decoding response: %w", err)
 	}
 
-	return &domain.Weather{
+	// Parse current weather
+	current := &domain.Weather{
 		Temperature:   result.Current.Temperature2m,
 		FeelsLike:     result.Current.ApparentTemp,
 		Humidity:      result.Current.RelativeHumidity,
@@ -113,8 +125,113 @@ func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*do
 		WindSpeed:     result.Current.WindSpeed10m,
 		WindDirection: result.Current.WindDirection10m,
 		WindGusts:     result.Current.WindGusts10m,
+		UVIndex:       result.Current.UVIndex,
 		Condition:     domain.MapWeatherCode(result.Current.WeatherCode),
 		IsDay:         result.Current.IsDay == 1,
 		Time:          result.Current.Time,
+	}
+
+	// Parse hourly forecasts
+	hourly := make([]domain.HourlyForecast, 0, len(result.Hourly.Time))
+	for i, timeStr := range result.Hourly.Time {
+		t, err := time.Parse("2006-01-02T15:04", timeStr)
+		if err != nil {
+			continue // Skip malformed entries
+		}
+
+		var weatherCode int
+		if i < len(result.Hourly.WeatherCode) {
+			weatherCode = result.Hourly.WeatherCode[i]
+		}
+
+		var temp float64
+		if i < len(result.Hourly.Temperature2m) {
+			temp = result.Hourly.Temperature2m[i]
+		}
+
+		var precipProb int
+		if i < len(result.Hourly.PrecipitationProbability) {
+			precipProb = result.Hourly.PrecipitationProbability[i]
+		}
+
+		var isDay bool
+		if i < len(result.Hourly.IsDay) {
+			isDay = result.Hourly.IsDay[i] == 1
+		}
+
+		hourly = append(hourly, domain.HourlyForecast{
+			Time:              t,
+			Temperature:       temp,
+			Condition:         domain.MapWeatherCode(weatherCode),
+			PrecipitationProb: precipProb,
+			IsDay:             isDay,
+		})
+	}
+
+	// Parse daily forecasts
+	daily := make([]domain.DailyForecast, 0, len(result.Daily.Time))
+	for i, timeStr := range result.Daily.Time {
+		date, err := time.Parse("2006-01-02", timeStr)
+		if err != nil {
+			continue // Skip malformed entries
+		}
+
+		var weatherCode int
+		if i < len(result.Daily.WeatherCode) {
+			weatherCode = result.Daily.WeatherCode[i]
+		}
+
+		var tempMax, tempMin float64
+		if i < len(result.Daily.Temperature2mMax) {
+			tempMax = result.Daily.Temperature2mMax[i]
+		}
+		if i < len(result.Daily.Temperature2mMin) {
+			tempMin = result.Daily.Temperature2mMin[i]
+		}
+
+		var sunrise, sunset time.Time
+		if i < len(result.Daily.Sunrise) {
+			sunrise, _ = time.Parse("2006-01-02T15:04", result.Daily.Sunrise[i])
+		}
+		if i < len(result.Daily.Sunset) {
+			sunset, _ = time.Parse("2006-01-02T15:04", result.Daily.Sunset[i])
+		}
+
+		var uvIndexMax float64
+		if i < len(result.Daily.UVIndexMax) {
+			uvIndexMax = result.Daily.UVIndexMax[i]
+		}
+
+		var precipProb int
+		if i < len(result.Daily.PrecipitationProbabilityMax) {
+			precipProb = result.Daily.PrecipitationProbabilityMax[i]
+		}
+
+		daily = append(daily, domain.DailyForecast{
+			Date:              date,
+			TemperatureMax:    tempMax,
+			TemperatureMin:    tempMin,
+			Condition:         domain.MapWeatherCode(weatherCode),
+			PrecipitationProb: precipProb,
+			Sunrise:           sunrise,
+			Sunset:            sunset,
+			UVIndexMax:        uvIndexMax,
+		})
+	}
+
+	return &WeatherData{
+		Current: current,
+		Hourly:  hourly,
+		Daily:   daily,
 	}, nil
+}
+
+// GetCurrent fetches current weather for the given coordinates from Open-Meteo forecast API.
+// For backward compatibility, this calls GetWeather and returns just the Current field.
+func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*domain.Weather, error) {
+	data, err := c.GetWeather(ctx, lat, lon)
+	if err != nil {
+		return nil, err
+	}
+	return data.Current, nil
 }
