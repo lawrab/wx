@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-18)
 ## Current Position
 
 Phase: 1 of 6 (Foundation)
-Plan: 1 of 4 in current phase
+Plan: 2 of 4 in current phase
 Status: In progress
-Last activity: 2026-01-18 - Completed 01-01-PLAN.md (Project Setup)
+Last activity: 2026-01-18 - Completed 01-02-PLAN.md (Location Services)
 
-Progress: [██░░░░░░░░] ~10% (1 plan of Phase 1)
+Progress: [████░░░░░░] ~20% (2 plans of Phase 1)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
+- Total plans completed: 2
 - Average duration: 3 min
-- Total execution time: 3 min
+- Total execution time: 6 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-foundation | 1 | 3 min | 3 min |
+| 01-foundation | 2 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min)
-- Trend: -
+- Last 5 plans: 01-01 (3 min), 01-02 (3 min)
+- Trend: Stable
 
 *Updated after each plan completion*
 
@@ -44,6 +44,9 @@ Recent decisions affecting current work:
 
 - **01-01:** Used tools.go pattern to track dependencies before actual usage
 - **01-01:** Exported MapWeatherCode and WeatherCodeDescriptions for weather service
+- **01-02:** HTTP only for ip-api.com (free tier requirement)
+- **01-02:** First geocoding result used (highest relevance by population)
+- **01-02:** Coordinate parsing supports spaces around comma
 
 ### Pending Todos
 
@@ -55,6 +58,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-18T13:12:22Z
-Stopped at: Completed 01-01-PLAN.md (Project Setup)
+Last session: 2026-01-18T13:16:20Z
+Stopped at: Completed 01-02-PLAN.md (Location Services)
 Resume file: None
