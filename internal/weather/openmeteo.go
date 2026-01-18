@@ -10,8 +10,8 @@ import (
 	"github.com/lrabbets/wx/internal/domain"
 )
 
-// CurrentWeatherResponse represents the Open-Meteo API response structure.
-type CurrentWeatherResponse struct {
+// WeatherResponse represents the Open-Meteo API response structure for current + forecast data.
+type WeatherResponse struct {
 	Latitude             float64 `json:"latitude"`
 	Longitude            float64 `json:"longitude"`
 	Elevation            float64 `json:"elevation"`
@@ -32,6 +32,7 @@ type CurrentWeatherResponse struct {
 		WindSpeed10m     float64 `json:"wind_speed_10m"`
 		WindDirection10m int     `json:"wind_direction_10m"`
 		WindGusts10m     float64 `json:"wind_gusts_10m"`
+		UVIndex          float64 `json:"uv_index"`
 	} `json:"current"`
 	CurrentUnits struct {
 		Temperature2m    string `json:"temperature_2m"`
@@ -43,6 +44,23 @@ type CurrentWeatherResponse struct {
 		WindDirection10m string `json:"wind_direction_10m"`
 		WindGusts10m     string `json:"wind_gusts_10m"`
 	} `json:"current_units"`
+	Hourly struct {
+		Time                     []string  `json:"time"`
+		Temperature2m            []float64 `json:"temperature_2m"`
+		WeatherCode              []int     `json:"weather_code"`
+		PrecipitationProbability []int     `json:"precipitation_probability"`
+		IsDay                    []int     `json:"is_day"`
+	} `json:"hourly"`
+	Daily struct {
+		Time                       []string  `json:"time"`
+		WeatherCode                []int     `json:"weather_code"`
+		Temperature2mMax           []float64 `json:"temperature_2m_max"`
+		Temperature2mMin           []float64 `json:"temperature_2m_min"`
+		Sunrise                    []string  `json:"sunrise"`
+		Sunset                     []string  `json:"sunset"`
+		UVIndexMax                 []float64 `json:"uv_index_max"`
+		PrecipitationProbabilityMax []int    `json:"precipitation_probability_max"`
+	} `json:"daily"`
 }
 
 // OpenMeteoClient implements WeatherService using the Open-Meteo API.
@@ -81,7 +99,7 @@ func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*do
 		return nil, fmt.Errorf("API error: %s", resp.Status)
 	}
 
-	var result CurrentWeatherResponse
+	var result WeatherResponse
 	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
 		return nil, fmt.Errorf("decoding response: %w", err)
 	}
