@@ -31,12 +31,12 @@
 
 ### Animation
 
-- [ ] **ANIM-01**: Animated rain scene (drops falling)
-- [ ] **ANIM-02**: Animated snow scene (flakes drifting)
-- [ ] **ANIM-03**: Animated cloud scene (clouds floating)
-- [ ] **ANIM-04**: Animated sun scene (rays pulsing/moving)
-- [ ] **ANIM-05**: Smooth 60fps-feeling rendering without flicker
-- [ ] **ANIM-06**: Animation adapts to current weather conditions
+- [x] **ANIM-01**: Animated rain scene (drops falling)
+- [x] **ANIM-02**: Animated snow scene (flakes drifting)
+- [x] **ANIM-03**: Animated cloud scene (clouds floating)
+- [x] **ANIM-04**: Animated sun scene (rays pulsing/moving)
+- [x] **ANIM-05**: Smooth 60fps-feeling rendering without flicker
+- [x] **ANIM-06**: Animation adapts to current weather conditions
 
 ### Interactive Mode
 
@@ -105,12 +105,12 @@
 | FCST-01 | Phase 2 | Complete |
 | FCST-02 | Phase 2 | Complete |
 | FCST-03 | Phase 2 | Complete |
-| ANIM-01 | Phase 3 | Pending |
-| ANIM-02 | Phase 3 | Pending |
-| ANIM-03 | Phase 3 | Pending |
-| ANIM-04 | Phase 3 | Pending |
-| ANIM-05 | Phase 3 | Pending |
-| ANIM-06 | Phase 3 | Pending |
+| ANIM-01 | Phase 3 | Complete |
+| ANIM-02 | Phase 3 | Complete |
+| ANIM-03 | Phase 3 | Complete |
+| ANIM-04 | Phase 3 | Complete |
+| ANIM-05 | Phase 3 | Complete |
+| ANIM-06 | Phase 3 | Complete |
 | INT-01 | Phase 4 | Pending |
 | INT-02 | Phase 4 | Pending |
 | INT-03 | Phase 4 | Pending |

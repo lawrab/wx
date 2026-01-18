@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-18)
 
 **Core value:** Show weather beautifully in the terminal with animated ASCII visuals that bring conditions to life.
-**Current focus:** Phase 3 - Animation (plan 4 of 5 complete)
+**Current focus:** Phase 3 complete, ready for Phase 4 - Interactive TUI
 
 ## Current Position
 
-Phase: 3 of 6 (Animation)
-Plan: 4 of 5 in current phase
-Status: In progress
-Last activity: 2026-01-18 - Completed 03-04-PLAN.md
+Phase: 3 of 6 (Animation) - COMPLETE
+Plan: 4 of 4 in current phase
+Status: Phase complete
+Last activity: 2026-01-18 - Completed Phase 3 execution
 
-Progress: [████████----] 80% (Phase 3)
+Progress: [██████████] 100% (Phase 3)
 
 ## Performance Metrics
 
@@ -87,7 +87,7 @@ Recent decisions affecting current work:
 - **03-03:** Frame delay 10 at 30fps = ~3 pulses per second
 - **03-03:** Moon static (no pulsing) for subtle night effect
 - **03-04:** Combined mode: animation shows weather data alongside animation (Option B)
-- **03-04:** Weather overlay in top-left corner with padding
+- **03-04:** Weather summary bar at bottom of screen (user preference over top-left overlay)
 - **03-04:** RunParams struct for animation configuration flexibility
 
 ### Pending Todos
@@ -126,6 +126,14 @@ Plan 4 complete - Scene selection and CLI integration:
 - Scene factory maps conditions to animations
 - --animate flag launches animation mode
 - Combined weather data + animation display
-- Weather info overlay on animation background
+- Weather summary bar at bottom of screen
 
-Next: Plan 05 - Thunder/lightning effects (if planned)
+## Phase 3 Complete
+
+All success criteria verified:
+- Rain, snow, cloud, and sun animations working
+- Smooth 30fps rendering without flicker
+- Weather conditions determine which animation plays
+- User-approved combined mode with weather summary at bottom
+
+Ready for Phase 4: Interactive TUI

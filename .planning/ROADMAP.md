@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Weather data retrieval with location support
 - [x] **Phase 2: Static Display** - Complete weather presentation with polished styling
-- [ ] **Phase 3: Animation** - Weather scenes that respond to conditions
+- [x] **Phase 3: Animation** - Weather scenes that respond to conditions
 - [ ] **Phase 4: Interactive TUI** - Full keyboard-navigable interface
 - [ ] **Phase 5: Output Modes** - Script-friendly output formats
 - [ ] **Phase 6: Distribution** - Publishable binary with documentation
@@ -73,10 +73,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Animation foundation (Bubbletea model, tick system, particle engine)
-- [ ] 03-02-PLAN.md — Rain and snow scenes (particle-based precipitation)
-- [ ] 03-03-PLAN.md — Cloud and sun scenes (floating clouds, pulsing rays)
-- [ ] 03-04-PLAN.md — Scene factory and CLI integration (--animate flag)
+- [x] 03-01-PLAN.md — Animation foundation (Bubbletea model, tick system, particle engine)
+- [x] 03-02-PLAN.md — Rain and snow scenes (particle-based precipitation)
+- [x] 03-03-PLAN.md — Cloud and sun scenes (floating clouds, pulsing rays)
+- [x] 03-04-PLAN.md — Scene factory and CLI integration (--animate flag)
 
 ### Phase 4: Interactive TUI
 **Goal**: Users can explore weather data with keyboard navigation
@@ -126,7 +126,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-01-18 |
 | 2. Static Display | 7/7 | Complete | 2026-01-18 |
-| 3. Animation | 0/4 | Not started | - |
+| 3. Animation | 4/4 | Complete | 2026-01-18 |
 | 4. Interactive TUI | 0/TBD | Not started | - |
 | 5. Output Modes | 0/TBD | Not started | - |
 | 6. Distribution | 0/TBD | Not started | - |
