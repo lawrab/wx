@@ -4,18 +4,18 @@ package cli
 import (
 	"context"
 	"fmt"
-	"os"
 	"time"
 
 	"github.com/spf13/cobra"
 
 	"github.com/lrabbets/wx/internal/config"
-	"github.com/lrabbets/wx/internal/domain"
+	"github.com/lrabbets/wx/internal/display"
 	"github.com/lrabbets/wx/internal/location"
 	"github.com/lrabbets/wx/internal/weather"
 )
 
 var locationFlag string
+var unitsFlag string
 
 var rootCmd = &cobra.Command{
 	Use:   "wx [location]",
@@ -27,6 +27,7 @@ var rootCmd = &cobra.Command{
 
 func init() {
 	rootCmd.Flags().StringVarP(&locationFlag, "location", "l", "", "Location override (city name or lat,lon)")
+	rootCmd.Flags().StringVarP(&unitsFlag, "units", "u", "", "Units: metric or imperial")
 }
 
 // Execute runs the root command.
@@ -63,14 +64,29 @@ func runWeather(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("failed to determine location: %w", err)
 	}
 
-	// Fetch weather
-	w, err := weatherClient.GetCurrent(ctx, loc.Latitude, loc.Longitude)
+	// Fetch weather (using GetWeather for full forecast data)
+	weatherData, err := weatherClient.GetWeather(ctx, loc.Latitude, loc.Longitude)
 	if err != nil {
 		return fmt.Errorf("failed to fetch weather: %w", err)
 	}
 
-	// Print weather output
-	printWeather(loc, w)
+	// Determine units (priority: flag > config > default metric)
+	units := display.Metric
+	if unitsFlag != "" {
+		if unitsFlag == "imperial" {
+			units = display.Imperial
+		}
+	} else if cfg.Units == "imperial" {
+		units = display.Imperial
+	}
+
+	// Render and print weather display
+	output := display.Render(display.RenderParams{
+		Location: loc,
+		Weather:  weatherData,
+		Units:    units,
+	})
+	fmt.Print(output)
 
 	return nil
 }
@@ -93,77 +109,4 @@ func determineLocationInput(args []string, cfg *config.Config) string {
 
 	// Empty triggers GeoIP detection
 	return ""
-}
-
-// printWeather outputs the weather data to stdout.
-func printWeather(loc *domain.Location, w *domain.Weather) {
-	// Build location string
-	locationStr := loc.City
-	if loc.Country != "" {
-		if locationStr != "" {
-			locationStr += ", " + loc.Country
-		} else {
-			locationStr = loc.Country
-		}
-	}
-	if locationStr == "" {
-		locationStr = fmt.Sprintf("%.4f, %.4f", loc.Latitude, loc.Longitude)
-	}
-
-	// Get weather condition description
-	conditionDesc := getConditionDescription(w.Condition)
-
-	// Get wind direction
-	windDir := degreeToDirection(w.WindDirection)
-
-	fmt.Fprintf(os.Stdout, "Weather for %s\n\n", locationStr)
-	fmt.Fprintf(os.Stdout, "Temperature: %.1f°C (feels like %.1f°C)\n", w.Temperature, w.FeelsLike)
-	fmt.Fprintf(os.Stdout, "Conditions: %s\n", conditionDesc)
-	fmt.Fprintf(os.Stdout, "Humidity: %d%%\n", w.Humidity)
-	fmt.Fprintf(os.Stdout, "Wind: %.1f km/h %s\n", w.WindSpeed, windDir)
-	fmt.Fprintf(os.Stdout, "Precipitation: %.1f mm\n", w.Precipitation)
-}
-
-// getConditionDescription returns a human-readable description for a weather condition.
-func getConditionDescription(c domain.Condition) string {
-	switch c {
-	case domain.ConditionClear:
-		return "Clear sky"
-	case domain.ConditionPartlyCloudy:
-		return "Partly cloudy"
-	case domain.ConditionCloudy:
-		return "Cloudy"
-	case domain.ConditionFog:
-		return "Fog"
-	case domain.ConditionDrizzle:
-		return "Drizzle"
-	case domain.ConditionRain:
-		return "Rain"
-	case domain.ConditionFreezingRain:
-		return "Freezing rain"
-	case domain.ConditionSnow:
-		return "Snow"
-	case domain.ConditionShowers:
-		return "Showers"
-	case domain.ConditionThunderstorm:
-		return "Thunderstorm"
-	default:
-		return "Unknown"
-	}
-}
-
-// degreeToDirection converts a wind direction in degrees to a cardinal direction.
-func degreeToDirection(deg int) string {
-	directions := []string{"N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
-		"S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"}
-
-	// Normalize to 0-360
-	deg = deg % 360
-	if deg < 0 {
-		deg += 360
-	}
-
-	// Each direction covers 22.5 degrees
-	index := int(float64(deg)/22.5+0.5) % 16
-	return directions[index]
 }
