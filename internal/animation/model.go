@@ -63,42 +63,38 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-// View renders the current animation frame with weather info overlay.
+// View renders the current animation frame with weather summary bar at bottom.
 func (m Model) View() string {
 	if m.scene == nil {
 		return ""
 	}
 
-	// Render animation background
-	animation := m.scene.Render(m.width, m.height)
+	// Reserve 2 lines at bottom: 1 for separator, 1 for summary
+	animHeight := m.height - 2
+	if animHeight < 1 {
+		animHeight = 1
+	}
 
-	// Create weather info overlay
-	weatherInfo := m.renderWeatherInfo()
+	// Render animation in the available space
+	animation := m.scene.Render(m.width, animHeight)
 
-	// Overlay weather info on top of animation
-	return m.overlayWeatherInfo(animation, weatherInfo)
+	// Create weather summary line
+	summaryLine := m.renderWeatherSummary()
+
+	// Combine animation with summary bar at bottom
+	return m.renderWithSummaryBar(animation, summaryLine, animHeight)
 }
 
-// renderWeatherInfo creates a compact weather info display.
-func (m Model) renderWeatherInfo() string {
+// renderWeatherSummary creates a single-line weather summary for the bottom bar.
+func (m Model) renderWeatherSummary() string {
 	if m.weather == nil {
 		return ""
 	}
 
 	w := m.weather
 
-	// Build location string
-	locationStr := buildLocationString(m.location)
-
-	// Format temperature
-	tempStr := display.FormatTemperature(w.Temperature, m.units)
-
-	// Get condition name
-	conditionName := display.GetConditionName(w.Condition)
-
-	// Build the info panel
-	// Style definitions for the overlay
-	titleStyle := lipgloss.NewStyle().
+	// Style definitions
+	locationStyle := lipgloss.NewStyle().
 		Bold(true).
 		Foreground(lipgloss.AdaptiveColor{Light: "235", Dark: "252"})
 
@@ -109,97 +105,47 @@ func (m Model) renderWeatherInfo() string {
 	subtleStyle := lipgloss.NewStyle().
 		Foreground(lipgloss.AdaptiveColor{Light: "245", Dark: "242"})
 
-	// Create content lines
-	var lines []string
-
-	// Location
-	lines = append(lines, titleStyle.Render(locationStr))
-
-	// Temperature (large)
-	lines = append(lines, tempStyle.Render(tempStr))
-
-	// Feels like
-	feelsLikeStr := fmt.Sprintf("Feels like %s", display.FormatTemperature(w.FeelsLike, m.units))
-	lines = append(lines, subtleStyle.Render(feelsLikeStr))
-
-	// Condition
-	lines = append(lines, conditionName)
-
-	// Wind
+	// Build components
+	locationStr := buildLocationString(m.location)
+	tempStr := display.FormatTemperature(w.Temperature, m.units)
+	conditionName := display.GetConditionName(w.Condition)
 	windDir := degreeToDirection(w.WindDirection)
-	windStr := fmt.Sprintf("Wind: %s %s", display.FormatWindSpeed(w.WindSpeed, m.units), windDir)
-	lines = append(lines, subtleStyle.Render(windStr))
+	windStr := fmt.Sprintf("Wind %s %s", display.FormatWindSpeed(w.WindSpeed, m.units), windDir)
 
-	// Humidity
-	humidityStr := fmt.Sprintf("Humidity: %s", display.FormatHumidity(w.Humidity))
-	lines = append(lines, subtleStyle.Render(humidityStr))
+	// Compose single line: Location · Temp Condition · Wind · [q to exit]
+	separator := subtleStyle.Render(" · ")
+	exitHint := subtleStyle.Render("[q to exit]")
 
-	// Add exit hint at bottom
-	lines = append(lines, "")
-	lines = append(lines, subtleStyle.Render("Press 'q' to exit"))
-
-	return strings.Join(lines, "\n")
+	return " " + locationStyle.Render(locationStr) + separator +
+		tempStyle.Render(tempStr) + " " + conditionName + separator +
+		subtleStyle.Render(windStr) + separator +
+		exitHint
 }
 
-// overlayWeatherInfo places weather info in top-left corner over the animation.
-func (m Model) overlayWeatherInfo(animation, weatherInfo string) string {
-	if weatherInfo == "" {
-		return animation
-	}
-
-	// Split both into lines
+// renderWithSummaryBar combines animation with a summary bar at the bottom.
+func (m Model) renderWithSummaryBar(animation, summaryLine string, animHeight int) string {
+	// Split animation into lines
 	animLines := strings.Split(animation, "\n")
-	infoLines := strings.Split(weatherInfo, "\n")
 
-	// Ensure animation has enough lines
-	for len(animLines) < m.height {
+	// Ensure we have exactly animHeight lines for animation
+	for len(animLines) < animHeight {
 		animLines = append(animLines, strings.Repeat(" ", m.width))
 	}
-
-	// Padding from edges
-	const paddingTop = 1
-	const paddingLeft = 2
-
-	// Overlay info lines onto animation
-	for i, infoLine := range infoLines {
-		animLineIdx := paddingTop + i
-		if animLineIdx >= len(animLines) {
-			break
-		}
-
-		// Get the animation line
-		animLine := animLines[animLineIdx]
-
-		// Ensure animation line is wide enough
-		for len(animLine) < m.width {
-			animLine += " "
-		}
-
-		// Replace portion of animation line with info
-		// We need to handle ANSI codes carefully
-		// For simplicity, pad left and place info, then add rest of animation
-		result := strings.Repeat(" ", paddingLeft) + infoLine
-
-		// Calculate visible width of result (accounting for ANSI codes)
-		resultWidth := lipgloss.Width(result)
-		if resultWidth < len(animLine) {
-			// Append remaining animation content
-			// Skip the characters we've covered
-			remaining := ""
-			count := 0
-			for _, r := range animLine {
-				if count >= resultWidth {
-					remaining += string(r)
-				}
-				count++
-			}
-			result += remaining
-		}
-
-		animLines[animLineIdx] = result
+	if len(animLines) > animHeight {
+		animLines = animLines[:animHeight]
 	}
 
-	return strings.Join(animLines, "\n")
+	// Create separator line
+	separatorStyle := lipgloss.NewStyle().
+		Foreground(lipgloss.AdaptiveColor{Light: "245", Dark: "240"})
+	separator := separatorStyle.Render(strings.Repeat("─", m.width))
+
+	// Combine: animation + separator + summary
+	result := strings.Join(animLines, "\n")
+	result += "\n" + separator
+	result += "\n" + summaryLine
+
+	return result
 }
 
 // buildLocationString creates a display string from a location.
