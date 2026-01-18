@@ -1,7 +1,13 @@
 package main
 
-import "fmt"
+import (
+	"os"
+
+	"github.com/lrabbets/wx/internal/cli"
+)
 
 func main() {
-	fmt.Println("wx - weather in your terminal")
+	if err := cli.Execute(); err != nil {
+		os.Exit(1)
+	}
 }
