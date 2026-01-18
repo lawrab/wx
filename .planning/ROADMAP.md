@@ -48,11 +48,16 @@ Plans:
   3. Hourly forecast is visible and navigable
   4. Units toggle between metric and imperial
   5. Display is visually polished with colors and clean layout
-**Plans**: TBD
+**Plans**: 7 plans
 
 Plans:
-- [ ] 02-01: TBD
-- [ ] 02-02: TBD
+- [ ] 02-01-PLAN.md — Expand domain models for forecast data
+- [ ] 02-02-PLAN.md — Display foundation (units, styles, layout utilities)
+- [ ] 02-03-PLAN.md — Expand weather client for forecasts
+- [ ] 02-04-PLAN.md — ASCII weather icons for all conditions
+- [ ] 02-05-PLAN.md — Render current conditions with hero display
+- [ ] 02-06-PLAN.md — Render forecasts (hourly timeline + daily grid)
+- [ ] 02-07-PLAN.md — CLI integration with --units flag
 
 ### Phase 3: Animation
 **Goal**: Weather conditions come alive through animated ASCII scenes
@@ -118,7 +123,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-01-18 |
-| 2. Static Display | 0/TBD | Not started | - |
+| 2. Static Display | 0/7 | Not started | - |
 | 3. Animation | 0/TBD | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |
 | 5. Output Modes | 0/TBD | Not started | - |
