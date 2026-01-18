@@ -7,27 +7,27 @@
 
 ### Core Display
 
-- [ ] **DISP-01**: Display current temperature with feels-like
-- [ ] **DISP-02**: Display current conditions (sunny, cloudy, rainy, etc.)
-- [ ] **DISP-03**: Display humidity percentage
-- [ ] **DISP-04**: Display wind speed, gusts, and direction
-- [ ] **DISP-05**: Display precipitation chance and amount
-- [ ] **DISP-06**: Display UV index
-- [ ] **DISP-07**: Display sunrise and sunset times
-- [ ] **DISP-08**: Support metric and imperial unit toggle
-- [ ] **DISP-09**: Polished visual styling with colors and clean layout
+- [x] **DISP-01**: Display current temperature with feels-like
+- [x] **DISP-02**: Display current conditions (sunny, cloudy, rainy, etc.)
+- [x] **DISP-03**: Display humidity percentage
+- [x] **DISP-04**: Display wind speed, gusts, and direction
+- [x] **DISP-05**: Display precipitation chance and amount
+- [x] **DISP-06**: Display UV index
+- [x] **DISP-07**: Display sunrise and sunset times
+- [x] **DISP-08**: Support metric and imperial unit toggle
+- [x] **DISP-09**: Polished visual styling with colors and clean layout
 
 ### Location
 
-- [ ] **LOC-01**: Auto-detect location via IP geolocation
-- [ ] **LOC-02**: Support manual location specification (city name or coordinates)
-- [ ] **LOC-03**: Config file for default location override (~/.config/wx)
+- [x] **LOC-01**: Auto-detect location via IP geolocation
+- [x] **LOC-02**: Support manual location specification (city name or coordinates)
+- [x] **LOC-03**: Config file for default location override (~/.config/wx)
 
 ### Forecast
 
-- [ ] **FCST-01**: Display multi-day forecast (5-7 days)
-- [ ] **FCST-02**: Display hourly forecast with navigation
-- [ ] **FCST-03**: Show summary for rest of today
+- [x] **FCST-01**: Display multi-day forecast (5-7 days)
+- [x] **FCST-02**: Display hourly forecast with navigation
+- [x] **FCST-03**: Show summary for rest of today
 
 ### Animation
 
@@ -47,7 +47,7 @@
 
 ### Output Modes
 
-- [ ] **OUT-01**: Non-interactive mode via flag (print current weather and exit)
+- [x] **OUT-01**: Non-interactive mode via flag (print current weather and exit)
 - [ ] **OUT-02**: One-liner mode for shell prompts and status bars
 
 ### Distribution
@@ -90,21 +90,21 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DISP-01 | Phase 2 | Pending |
-| DISP-02 | Phase 2 | Pending |
-| DISP-03 | Phase 2 | Pending |
-| DISP-04 | Phase 2 | Pending |
-| DISP-05 | Phase 2 | Pending |
-| DISP-06 | Phase 2 | Pending |
-| DISP-07 | Phase 2 | Pending |
-| DISP-08 | Phase 2 | Pending |
-| DISP-09 | Phase 2 | Pending |
+| DISP-01 | Phase 2 | Complete |
+| DISP-02 | Phase 2 | Complete |
+| DISP-03 | Phase 2 | Complete |
+| DISP-04 | Phase 2 | Complete |
+| DISP-05 | Phase 2 | Complete |
+| DISP-06 | Phase 2 | Complete |
+| DISP-07 | Phase 2 | Complete |
+| DISP-08 | Phase 2 | Complete |
+| DISP-09 | Phase 2 | Complete |
 | LOC-01 | Phase 1 | Complete |
 | LOC-02 | Phase 1 | Complete |
 | LOC-03 | Phase 1 | Complete |
-| FCST-01 | Phase 2 | Pending |
-| FCST-02 | Phase 2 | Pending |
-| FCST-03 | Phase 2 | Pending |
+| FCST-01 | Phase 2 | Complete |
+| FCST-02 | Phase 2 | Complete |
+| FCST-03 | Phase 2 | Complete |
 | ANIM-01 | Phase 3 | Pending |
 | ANIM-02 | Phase 3 | Pending |
 | ANIM-03 | Phase 3 | Pending |
