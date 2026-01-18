@@ -13,7 +13,7 @@ This roadmap delivers a terminal weather application with animated ASCII art in 
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Weather data retrieval with location support
-- [ ] **Phase 2: Static Display** - Complete weather presentation with polished styling
+- [x] **Phase 2: Static Display** - Complete weather presentation with polished styling
 - [ ] **Phase 3: Animation** - Weather scenes that respond to conditions
 - [ ] **Phase 4: Interactive TUI** - Full keyboard-navigable interface
 - [ ] **Phase 5: Output Modes** - Script-friendly output formats
@@ -52,12 +52,12 @@ Plans:
 
 Plans:
 - [x] 02-01-PLAN.md — Expand domain models for forecast data
-- [ ] 02-02-PLAN.md — Display foundation (units, styles, layout utilities)
-- [ ] 02-03-PLAN.md — Expand weather client for forecasts
-- [ ] 02-04-PLAN.md — ASCII weather icons for all conditions
-- [ ] 02-05-PLAN.md — Render current conditions with hero display
-- [ ] 02-06-PLAN.md — Render forecasts (hourly timeline + daily grid)
-- [ ] 02-07-PLAN.md — CLI integration with --units flag
+- [x] 02-02-PLAN.md — Display foundation (units, styles, layout utilities)
+- [x] 02-03-PLAN.md — Expand weather client for forecasts
+- [x] 02-04-PLAN.md — ASCII weather icons for all conditions
+- [x] 02-05-PLAN.md — Render current conditions with hero display
+- [x] 02-06-PLAN.md — Render forecasts (hourly timeline + daily grid)
+- [x] 02-07-PLAN.md — CLI integration with --units flag
 
 ### Phase 3: Animation
 **Goal**: Weather conditions come alive through animated ASCII scenes
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-01-18 |
-| 2. Static Display | 1/7 | In progress | - |
+| 2. Static Display | 7/7 | Complete | 2026-01-18 |
 | 3. Animation | 0/TBD | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |
 | 5. Output Modes | 0/TBD | Not started | - |
