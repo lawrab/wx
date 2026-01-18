@@ -51,7 +51,7 @@ Plans:
 **Plans**: 7 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Expand domain models for forecast data
+- [x] 02-01-PLAN.md — Expand domain models for forecast data
 - [ ] 02-02-PLAN.md — Display foundation (units, styles, layout utilities)
 - [ ] 02-03-PLAN.md — Expand weather client for forecasts
 - [ ] 02-04-PLAN.md — ASCII weather icons for all conditions
@@ -123,7 +123,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-01-18 |
-| 2. Static Display | 0/7 | Not started | - |
+| 2. Static Display | 1/7 | In progress | - |
 | 3. Animation | 0/TBD | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |
 | 5. Output Modes | 0/TBD | Not started | - |

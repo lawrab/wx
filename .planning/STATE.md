@@ -10,27 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-18)
 ## Current Position
 
 Phase: 2 of 6 (Static Display)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-18 — Phase 1 Foundation verified complete
+Plan: 1 of 7 in current phase
+Status: In progress
+Last activity: 2026-01-18 — Completed 02-01-PLAN.md
 
-Progress: [██░░░░░░░░] 17%
+Progress: [████░░░░░░] 23%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 4 min
-- Total execution time: 16 min
+- Total plans completed: 5
+- Average duration: 3 min
+- Total execution time: 17 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 16 min | 4 min |
+| 02-static-display | 1 | 1 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (3 min), 01-02 (3 min), 01-03 (8 min), 01-04 (2 min)
+- Last 5 plans: 01-02 (3 min), 01-03 (8 min), 01-04 (2 min), 02-01 (1 min)
 - Trend: Stable/Fast
 
 *Updated after each plan completion*
@@ -53,6 +54,8 @@ Recent decisions affecting current work:
 - **01-04:** Location priority: flag > positional arg > config > GeoIP
 - **01-04:** Simple text output format for Phase 1, rich display in Phase 2
 - **01-04:** 16-point compass conversion for wind direction
+- **02-01:** Temperatures stored in Celsius, converted at display time
+- **02-01:** UVIndex placed after WindGusts to group environmental conditions
 
 ### Pending Todos
 
@@ -64,8 +67,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-18T13:21:16Z
-Stopped at: Completed 01-04-PLAN.md (CLI Integration) - Phase 1 COMPLETE
+Last session: 2026-01-18T15:03:39Z
+Stopped at: Completed 02-01-PLAN.md (Domain Model Extensions)
 Resume file: None
 
 ## Phase 1 Completion Summary
