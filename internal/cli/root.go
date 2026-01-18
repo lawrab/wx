@@ -74,13 +74,6 @@ func runWeather(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("failed to fetch weather: %w", err)
 	}
 
-	// Check for animation mode
-	if animateFlag {
-		current := weatherData.Current
-		scene := scenes.NewScene(current.Condition, current.IsDay, current.CloudCover)
-		return animation.Run(scene, current)
-	}
-
 	// Determine units (priority: flag > config > default metric)
 	units := display.Metric
 	if unitsFlag != "" {
@@ -89,6 +82,18 @@ func runWeather(cmd *cobra.Command, args []string) error {
 		}
 	} else if cfg.Units == "imperial" {
 		units = display.Imperial
+	}
+
+	// Check for animation mode
+	if animateFlag {
+		current := weatherData.Current
+		scene := scenes.NewScene(current.Condition, current.IsDay, current.CloudCover)
+		return animation.Run(animation.RunParams{
+			Scene:    scene,
+			Weather:  current,
+			Location: loc,
+			Units:    units,
+		})
 	}
 
 	// Render and print weather display
