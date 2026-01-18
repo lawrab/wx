@@ -8,6 +8,8 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/lrabbets/wx/internal/animation"
+	"github.com/lrabbets/wx/internal/animation/scenes"
 	"github.com/lrabbets/wx/internal/config"
 	"github.com/lrabbets/wx/internal/display"
 	"github.com/lrabbets/wx/internal/location"
@@ -16,6 +18,7 @@ import (
 
 var locationFlag string
 var unitsFlag string
+var animateFlag bool
 
 var rootCmd = &cobra.Command{
 	Use:   "wx [location]",
@@ -28,6 +31,7 @@ var rootCmd = &cobra.Command{
 func init() {
 	rootCmd.Flags().StringVarP(&locationFlag, "location", "l", "", "Location override (city name or lat,lon)")
 	rootCmd.Flags().StringVarP(&unitsFlag, "units", "u", "", "Units: metric or imperial")
+	rootCmd.Flags().BoolVarP(&animateFlag, "animate", "a", false, "Show animated weather scene")
 }
 
 // Execute runs the root command.
@@ -68,6 +72,13 @@ func runWeather(cmd *cobra.Command, args []string) error {
 	weatherData, err := weatherClient.GetWeather(ctx, loc.Latitude, loc.Longitude)
 	if err != nil {
 		return fmt.Errorf("failed to fetch weather: %w", err)
+	}
+
+	// Check for animation mode
+	if animateFlag {
+		current := weatherData.Current
+		scene := scenes.NewScene(current.Condition, current.IsDay, current.CloudCover)
+		return animation.Run(scene, current)
 	}
 
 	// Determine units (priority: flag > config > default metric)
