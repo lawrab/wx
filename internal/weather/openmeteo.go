@@ -45,13 +45,13 @@ type CurrentWeatherResponse struct {
 	} `json:"current_units"`
 }
 
-// OpenMeteoClient implements WeatherService using the Open-Meteo UKMO API.
+// OpenMeteoClient implements WeatherService using the Open-Meteo API.
 type OpenMeteoClient struct {
 	httpClient *http.Client
 	baseURL    string
 }
 
-// NewOpenMeteoClient creates a new Open-Meteo UKMO weather client.
+// NewOpenMeteoClient creates a new Open-Meteo weather client.
 func NewOpenMeteoClient() *OpenMeteoClient {
 	return &OpenMeteoClient{
 		httpClient: &http.Client{Timeout: 10 * time.Second},
@@ -59,10 +59,10 @@ func NewOpenMeteoClient() *OpenMeteoClient {
 	}
 }
 
-// GetCurrent fetches current weather for the given coordinates from Open-Meteo UKMO API.
+// GetCurrent fetches current weather for the given coordinates from Open-Meteo forecast API.
 func (c *OpenMeteoClient) GetCurrent(ctx context.Context, lat, lon float64) (*domain.Weather, error) {
 	url := fmt.Sprintf(
-		"%s/ukmo?latitude=%.4f&longitude=%.4f&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto",
+		"%s/forecast?latitude=%.4f&longitude=%.4f&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&timezone=auto",
 		c.baseURL, lat, lon,
 	)
 
