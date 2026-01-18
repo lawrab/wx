@@ -26,6 +26,7 @@ type Weather struct {
 	WindSpeed     float64   // Wind speed in km/h
 	WindDirection int       // Wind direction in degrees
 	WindGusts     float64   // Wind gust speed in km/h
+	UVIndex       float64   // Current UV index
 	Condition     Condition // Weather condition
 	IsDay         bool      // True if daytime
 	Time          string    // Observation time
