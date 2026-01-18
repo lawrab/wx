@@ -70,11 +70,13 @@ Plans:
   4. Sun scene shows rays pulsing or moving
   5. Animation runs smoothly without visible flicker
   6. Current weather conditions determine which animation plays
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 03-01: TBD
-- [ ] 03-02: TBD
+- [ ] 03-01-PLAN.md — Animation foundation (Bubbletea model, tick system, particle engine)
+- [ ] 03-02-PLAN.md — Rain and snow scenes (particle-based precipitation)
+- [ ] 03-03-PLAN.md — Cloud and sun scenes (floating clouds, pulsing rays)
+- [ ] 03-04-PLAN.md — Scene factory and CLI integration (--animate flag)
 
 ### Phase 4: Interactive TUI
 **Goal**: Users can explore weather data with keyboard navigation
@@ -124,7 +126,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-01-18 |
 | 2. Static Display | 7/7 | Complete | 2026-01-18 |
-| 3. Animation | 0/TBD | Not started | - |
+| 3. Animation | 0/4 | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |
 | 5. Output Modes | 0/TBD | Not started | - |
 | 6. Distribution | 0/TBD | Not started | - |
