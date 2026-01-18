@@ -12,7 +12,7 @@ This roadmap delivers a terminal weather application with animated ASCII art in 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Weather data retrieval with location support
+- [x] **Phase 1: Foundation** - Weather data retrieval with location support
 - [ ] **Phase 2: Static Display** - Complete weather presentation with polished styling
 - [ ] **Phase 3: Animation** - Weather scenes that respond to conditions
 - [ ] **Phase 4: Interactive TUI** - Full keyboard-navigable interface
@@ -33,10 +33,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project setup, Go module, domain types
-- [ ] 01-02-PLAN.md — Location services (GeoIP, geocoding)
-- [ ] 01-03-PLAN.md — Weather client and config loading
-- [ ] 01-04-PLAN.md — CLI integration and end-to-end wiring
+- [x] 01-01-PLAN.md — Project setup, Go module, domain types
+- [x] 01-02-PLAN.md — Location services (GeoIP, geocoding)
+- [x] 01-03-PLAN.md — Weather client and config loading
+- [x] 01-04-PLAN.md — CLI integration and end-to-end wiring
 
 ### Phase 2: Static Display
 **Goal**: Weather data displays beautifully with all information users need
@@ -117,7 +117,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/4 | Ready | - |
+| 1. Foundation | 4/4 | Complete | 2026-01-18 |
 | 2. Static Display | 0/TBD | Not started | - |
 | 3. Animation | 0/TBD | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |

@@ -99,9 +99,9 @@
 | DISP-07 | Phase 2 | Pending |
 | DISP-08 | Phase 2 | Pending |
 | DISP-09 | Phase 2 | Pending |
-| LOC-01 | Phase 1 | Pending |
-| LOC-02 | Phase 1 | Pending |
-| LOC-03 | Phase 1 | Pending |
+| LOC-01 | Phase 1 | Complete |
+| LOC-02 | Phase 1 | Complete |
+| LOC-03 | Phase 1 | Complete |
 | FCST-01 | Phase 2 | Pending |
 | FCST-02 | Phase 2 | Pending |
 | FCST-03 | Phase 2 | Pending |
@@ -115,7 +115,7 @@
 | INT-02 | Phase 4 | Pending |
 | INT-03 | Phase 4 | Pending |
 | INT-04 | Phase 4 | Pending |
-| OUT-01 | Phase 1 | Pending |
+| OUT-01 | Phase 1 | Complete |
 | OUT-02 | Phase 5 | Pending |
 | DIST-01 | Phase 6 | Pending |
 | DIST-02 | Phase 6 | Pending |
