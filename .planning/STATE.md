@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-01-18)
 ## Current Position
 
 Phase: 2 of 6 (Static Display)
-Plan: 3 of 7 in current phase
+Plan: 4 of 7 in current phase
 Status: In progress
-Last activity: 2026-01-18 — Completed 02-03-PLAN.md
+Last activity: 2026-01-18 — Completed 02-04-PLAN.md
 
-Progress: [██████░░░░] 55%
+Progress: [███████░░░] 73%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7
+- Total plans completed: 8
 - Average duration: 3 min
-- Total execution time: 21 min
+- Total execution time: 23 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 16 min | 4 min |
-| 02-static-display | 3 | 5 min | 2 min |
+| 02-static-display | 4 | 7 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (2 min), 02-01 (1 min), 02-02 (2 min), 02-03 (2 min)
+- Last 5 plans: 02-01 (1 min), 02-02 (2 min), 02-03 (2 min), 02-04 (2 min)
 - Trend: Stable/Fast
 
 *Updated after each plan completion*
@@ -62,6 +62,9 @@ Recent decisions affecting current work:
 - **02-03:** GetCurrent refactored to call GetWeather for backward compatibility
 - **02-03:** Defensive array bounds checking during JSON parsing
 - **02-03:** Malformed time entries skipped rather than failing request
+- **02-04:** Icon dimensions 15x5 characters for consistent layout calculations
+- **02-04:** Day/night variants only for Clear and PartlyCloudy
+- **02-04:** init() panics on dimension mismatch to catch bugs early
 
 ### Pending Todos
 
@@ -73,8 +76,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-18T15:06:53Z
-Stopped at: Completed 02-03-PLAN.md (Weather Client Expansion)
+Last session: 2026-01-18T15:07:06Z
+Stopped at: Completed 02-04-PLAN.md (Weather Icons)
 Resume file: None
 
 ## Phase 1 Completion Summary
