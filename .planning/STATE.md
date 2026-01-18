@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-18)
 
 **Core value:** Show weather beautifully in the terminal with animated ASCII visuals that bring conditions to life.
-**Current focus:** Phase 3 - Animation (plan 3 of 5 complete)
+**Current focus:** Phase 3 - Animation (plan 4 of 5 complete)
 
 ## Current Position
 
 Phase: 3 of 6 (Animation)
-Plan: 3 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In progress
-Last activity: 2026-01-18 - Completed 03-03-PLAN.md
+Last activity: 2026-01-18 - Completed 03-04-PLAN.md
 
-Progress: [██████------] 60% (Phase 3)
+Progress: [████████----] 80% (Phase 3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 14
+- Total plans completed: 15
 - Average duration: 3 min
-- Total execution time: 41 min
+- Total execution time: 46 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [██████------] 60% (Phase 3)
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 16 min | 4 min |
 | 02-static-display | 7 | 21 min | 3 min |
-| 03-animation | 3 | 4 min | 1 min |
+| 03-animation | 4 | 9 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-07 (8 min), 03-01 (1 min), 03-02 (1 min), 03-03 (2 min)
+- Last 5 plans: 03-01 (1 min), 03-02 (1 min), 03-03 (2 min), 03-04 (5 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -86,6 +86,9 @@ Recent decisions affecting current work:
 - **03-03:** Sun ping-pong animation 0->1->2->1->0 for smooth pulse
 - **03-03:** Frame delay 10 at 30fps = ~3 pulses per second
 - **03-03:** Moon static (no pulsing) for subtle night effect
+- **03-04:** Combined mode: animation shows weather data alongside animation (Option B)
+- **03-04:** Weather overlay in top-left corner with padding
+- **03-04:** RunParams struct for animation configuration flexibility
 
 ### Pending Todos
 
@@ -97,8 +100,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-18T16:58:02Z
-Stopped at: Completed 03-03-PLAN.md (Cloud and Sun Scenes)
+Last session: 2026-01-18T17:05:00Z
+Stopped at: Completed 03-04-PLAN.md (Scene Selection and CLI Integration)
 Resume file: None
 
 ## Phase 3 Progress
@@ -119,4 +122,10 @@ Plan 3 complete - Cloud and sun scenes:
 - SunScene with pulsing rays
 - Moon variant for clear night
 
-Next: Plan 04 - Remaining scenes or scene selection
+Plan 4 complete - Scene selection and CLI integration:
+- Scene factory maps conditions to animations
+- --animate flag launches animation mode
+- Combined weather data + animation display
+- Weather info overlay on animation background
+
+Next: Plan 05 - Thunder/lightning effects (if planned)
