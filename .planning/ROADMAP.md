@@ -30,11 +30,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Running `wx --location "London"` shows weather for specified city
   3. Config file at ~/.config/wx overrides default location
   4. Non-interactive mode prints weather and exits cleanly
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md — Project setup, Go module, domain types
+- [ ] 01-02-PLAN.md — Location services (GeoIP, geocoding)
+- [ ] 01-03-PLAN.md — Weather client and config loading
+- [ ] 01-04-PLAN.md — CLI integration and end-to-end wiring
 
 ### Phase 2: Static Display
 **Goal**: Weather data displays beautifully with all information users need
@@ -115,7 +117,7 @@ Phases execute in numeric order: 1 -> 1.1 -> 1.2 -> 2 -> 2.1 -> 3 -> ...
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/TBD | Not started | - |
+| 1. Foundation | 0/4 | Ready | - |
 | 2. Static Display | 0/TBD | Not started | - |
 | 3. Animation | 0/TBD | Not started | - |
 | 4. Interactive TUI | 0/TBD | Not started | - |
