@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-01-18)
 
 **Core value:** Show weather beautifully in the terminal with animated ASCII visuals that bring conditions to life.
-**Current focus:** Phase 3 - Animation (plan 1 of 5 complete)
+**Current focus:** Phase 3 - Animation (plan 2 of 5 complete)
 
 ## Current Position
 
 Phase: 3 of 6 (Animation)
-Plan: 1 of 5 in current phase
+Plan: 2 of 5 in current phase
 Status: In progress
-Last activity: 2026-01-18 - Completed 03-01-PLAN.md
+Last activity: 2026-01-18 - Completed 03-02-PLAN.md
 
-Progress: [██----------] 20% (Phase 3)
+Progress: [████--------] 40% (Phase 3)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
+- Total plans completed: 13
 - Average duration: 3 min
-- Total execution time: 38 min
+- Total execution time: 39 min
 
 **By Phase:**
 
@@ -29,10 +29,10 @@ Progress: [██----------] 20% (Phase 3)
 |-------|-------|-------|----------|
 | 01-foundation | 4 | 16 min | 4 min |
 | 02-static-display | 7 | 21 min | 3 min |
-| 03-animation | 1 | 1 min | 1 min |
+| 03-animation | 2 | 2 min | 1 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-05 (4 min), 02-06 (2 min), 02-07 (8 min), 03-01 (1 min)
+- Last 5 plans: 02-06 (2 min), 02-07 (8 min), 03-01 (1 min), 03-02 (1 min)
 - Trend: Stable
 
 *Updated after each plan completion*
@@ -79,6 +79,9 @@ Recent decisions affecting current work:
 - **03-01:** Float positions for sub-character particle movement
 - **03-01:** Emitter spawning delegated to scene implementations
 - **03-01:** Scene interface includes Resize for terminal resize handling
+- **03-02:** Rain VY 0.5-1.0, Snow VY 0.15-0.3 for distinct visual speeds
+- **03-02:** Rain max 100 particles, Snow max 50 particles
+- **03-02:** Sinusoidal wind drift for snow realism
 
 ### Pending Todos
 
@@ -90,8 +93,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-18T16:54:50Z
-Stopped at: Completed 03-01-PLAN.md (Animation Foundation)
+Last session: 2026-01-18T16:57:22Z
+Stopped at: Completed 03-02-PLAN.md (Rain and Snow Scenes)
 Resume file: None
 
 ## Phase 3 Progress
@@ -102,4 +105,9 @@ Plan 1 complete - Animation foundation established:
 - Particle system core with Emitter
 - Scene interface defined for weather animations
 
-Next: Plan 02 - Rain scene implementation
+Plan 2 complete - Rain and snow scenes:
+- RainScene with fast-falling drops
+- SnowScene with wind drift effect
+- Weather intensity mapping
+
+Next: Plan 03 - Cloud/Sun scenes or scene selection
